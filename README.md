@@ -89,3 +89,9 @@ No software license has been selected on your behalf.
 ### Verification in the preparation environment
 
 Python tests and JavaScript/shell syntax checks passed. The server was started locally and its HTTP routes were exercised by the tests. Visual browser verification could not run because a browser executable was unavailable and the attempted browser download failed. Responsive layout and browser interaction still need a manual check after launch. No successful browser or hosted CI run is claimed.
+
+## Commercial Licensing
+
+Original proprietary material is reserved to Jason Paul Edwards. Commercial use, redistribution, resale and white-label licensing require prior written authorization and agreed licensing fees, except where existing licenses, applicable law or GitHub terms permit otherwise. Third-party materials retain their respective licenses.
+
+For pricing and licensing inquiries, visit [jasonpauledwards.com](https://jasonpauledwards.com/). See [LICENSE](LICENSE) for applicable terms.
