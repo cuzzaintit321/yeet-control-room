@@ -2,6 +2,8 @@
 """Loopback-only local server. Python 3.11+, no third-party packages."""
 import argparse
 import json
+import logging
+import os
 import secrets
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -22,6 +24,7 @@ class Mission:
         self.collector = LinuxCollector()
         self.token = secrets.token_urlsafe(32)
         self.closed = threading.Event()
+        self.collection_failed = False
         self.history.event('startup', f'Session started in {mode} mode')
         self.sample()
 
@@ -33,7 +36,12 @@ class Mission:
 
     def run(self):
         while not self.closed.wait(2):
-            self.sample()
+            try:
+                self.sample()
+                self.collection_failed = False
+            except Exception:
+                self.collection_failed = True
+                logging.exception('Metrics collection failed; retrying')
 
     def change(self, scenario):
         if self.mode != 'demo':
@@ -69,6 +77,8 @@ def make_server(mission, port=8787):
             if not self.valid_host(): return self.send(403, {'error': 'Local Host header required'})
             url = urlsplit(self.path)
             if url.path == '/api/state':
+                if mission.collection_failed:
+                    return self.send(503, {'error': 'Metrics collection unavailable; retry shortly'})
                 with mission.lock:
                     frames = mission.history.frames()
                     events = mission.history.events()
@@ -120,6 +130,7 @@ def main():
     parser.add_argument('--port', type=int, default=8787)
     parser.add_argument('--data', type=Path, default=Path('data'))
     args = parser.parse_args()
+    os.umask(0o077)
     args.data.mkdir(parents=True, exist_ok=True, mode=0o700)
     # Separate histories prevent simulated data being confused with real measurements.
     mission = Mission(args.data / (args.mode + '.sqlite3'), args.mode)
