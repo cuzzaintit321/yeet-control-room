@@ -1,11 +1,24 @@
 # YEET Control Room ↗
 
+[![Automated checks](https://github.com/cuzzaintit321/yeet-control-room/actions/workflows/checks.yml/badge.svg)](https://github.com/cuzzaintit321/yeet-control-room/actions/workflows/checks.yml)
+
 ![yeet-control-room project banner](docs/project-banner.webp)
 
 **Your Linux infrastructure, reimagined as a mission control deck.**
 
 A local-first observability and incident simulation app: live telemetry cards, a service dependency constellation, a flight recorder, historical replay, failure simulations, and downloadable Markdown incident reports.
 
+
+## Engineering overview
+
+A local observability and incident-training environment combining sampled data, a retained event history and an interactive dependency simulation. Fictional outage exercises are clearly distinct from optional read-only host metrics; simulation controls do not disrupt actual system services.
+
+**Source map**
+
+- [`server.py`](server.py) — Local HTTP service.
+- [`core.py`](core.py) — Telemetry and simulation logic.
+- [`web`](web) — Interactive dashboard.
+- [`tests`](tests) — Regression suite.
 
 ## Launch in 10 seconds
 
