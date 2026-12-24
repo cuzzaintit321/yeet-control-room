@@ -9,11 +9,12 @@ if [[ "$account" != cuzzaintit321 ]]; then
   exit 1
 fi
 if [[ -e .git ]]; then
-  echo 'This folder already has Git history. Inspect its remotes before retrying.'; exit 1
+  echo 'This folder already has Git history. Inspect its remotes before retrying.'
+  exit 1
 fi
 # Explicit allowlist: never publish local telemetry, databases, or reports.
 git init -b main
-git add core.py server.py web tests README.md publish.sh .gitignore .github
+git add core.py server.py web tests docs pyproject.toml README.md LICENSE SECURITY.md CONTRIBUTING.md CHANGELOG.md .env.example publish.sh .gitignore .github
 git -c user.name='Jason Edwards' -c user.email='228125969+cuzzaintit321@users.noreply.github.com' commit -m 'Build YEET Control Room observability and incident simulation lab'
 gh repo create cuzzaintit321/yeet-control-room --public --source=. --remote=origin \
   --description 'A Linux mission control dashboard with live telemetry, time travel, dependency simulation, and incident reports.' --push
