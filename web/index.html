@@ -1,10 +1,130 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YEET / Control Room</title><link rel="stylesheet" href="/style.css"></head><body>
-<aside><a class="brand" href="/">Y<span>↗</span></a><div class="rail-label">YEET SYSTEMS</div><a class="active" href="#mission">◈</a><a href="#timeline" title="Flight recorder">◷</a><a href="#investigation" title="Investigation">⌁</a><div class="rail-foot">V 1.0</div></aside>
-<main id="mission"><header><div><div class="eyebrow">LOCAL INFRASTRUCTURE / MISSION 001</div><h1>Control room<span>.</span></h1><p>Your systems. One flight deck.</p></div><div class="connection"><i></i><span id="connection">CONNECTING</span><small id="clock">--:--:-- UTC</small></div></header>
-<section class="status-strip"><span id="mode">DEMO UNIVERSE</span><span id="health">Awaiting telemetry</span><span id="view">LIVE FEED / 2s</span></section>
-<div id="error" role="alert" hidden></div><section class="metrics" id="metrics" aria-label="Host telemetry"></section>
-<div class="workspace"><section class="panel topology"><div class="panel-head"><div><div class="eyebrow">01 / DEPENDENCY RADAR</div><h2>System constellation</h2></div><span class="tag">READ ONLY</span></div><p class="caption" id="topology-note">Fictional services · arrows point to dependencies</p><div id="nodes" class="nodes"></div><div class="legend"><span>● Healthy</span><span>● Degraded</span><span>● Down</span></div></section>
-<section class="panel scenario"><div class="eyebrow">02 / TRAINING DECK</div><h2>Break the simulation.</h2><p>Trigger an incident. Trace the ripple. Recover the mission.</p><div id="scenario-buttons"><button data-scenario="database"><span>01</span> Database outage <b>↗</b></button><button data-scenario="cpu"><span>02</span> CPU saturation <b>↗</b></button><button data-scenario="disk"><span>03</span> Disk pressure <b>↗</b></button><button class="recover" data-scenario="nominal">↺ Restore nominal</button></div><small id="chaos-note">Demo controls never change real services.</small></section></div>
-<section class="panel recorder" id="timeline"><div class="panel-head"><div><div class="eyebrow">03 / FLIGHT RECORDER</div><h2>Rewind the evidence.</h2></div><button id="live" class="small-button">Return to live ↗</button></div><div class="scrub"><span id="time-start">—</span><input id="scrubber" type="range" min="0" max="0" value="0" aria-label="Select historical telemetry frame"><span id="time-end">—</span></div><div class="chart" id="chart" aria-label="CPU history chart"></div><div class="chart-caption"><span>CPU UTILIZATION / RETAINED SAMPLES</span><span id="selected-time">—</span></div></section>
-<div class="bottom"><section class="panel" id="investigation"><div class="panel-head"><div><div class="eyebrow">04 / INCIDENT DETECTIVE</div><h2>Follow the signal.</h2></div><a id="report" class="small-button" href="/api/report">Export report ↓</a></div><div id="findings"></div><small>Rule-based observations help guide investigation; they do not establish root cause.</small></section><section class="panel"><div class="eyebrow">05 / EVENT STREAM</div><h2>Mission log</h2><div id="events"></div></section></div>
-<footer><span>YEET CONTROL ROOM / LOCAL-FIRST OBSERVABILITY LAB</span><span id="scope">SIMULATED TELEMETRY · NO EXTERNAL REQUESTS</span></footer></main><script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Local-first Linux observability and incident simulation dashboard.">
+  <meta name="theme-color" content="#090d13">
+  <title>YEET / Control Room</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#mission">Skip to mission deck</a>
+
+  <aside aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="YEET Control Room home">Y<span aria-hidden="true">↗</span></a>
+    <div class="rail-label" aria-hidden="true">YEET SYSTEMS</div>
+    <nav class="rail-nav" aria-label="Mission sections">
+      <a class="active" href="#mission" aria-label="Mission overview" aria-current="location" title="Mission overview"><span aria-hidden="true">◈</span></a>
+      <a href="#timeline" aria-label="Flight recorder" title="Flight recorder"><span aria-hidden="true">◷</span></a>
+      <a href="#investigation" aria-label="Incident detective" title="Investigation"><span aria-hidden="true">⌁</span></a>
+    </nav>
+    <div class="rail-foot">V 1.0</div>
+  </aside>
+
+  <main id="mission" tabindex="-1">
+    <header>
+      <div>
+        <div class="eyebrow">LOCAL INFRASTRUCTURE / MISSION 001</div>
+        <h1>Control room<span aria-hidden="true">.</span></h1>
+        <p>Your systems. One flight deck.</p>
+      </div>
+      <div class="connection" id="connection-box" aria-live="polite">
+        <i aria-hidden="true"></i><span id="connection">CONNECTING</span>
+        <small id="clock">--:--:-- UTC</small>
+      </div>
+    </header>
+
+    <section class="status-strip" aria-label="Mission status" aria-live="polite">
+      <span id="mode">DEMO UNIVERSE</span>
+      <span id="health">Awaiting telemetry</span>
+      <span id="view">LIVE FEED / 2s</span>
+    </section>
+
+    <div id="error" role="alert" aria-live="assertive" hidden></div>
+
+    <section class="metrics" id="metrics" aria-label="Host telemetry"></section>
+
+    <div class="workspace">
+      <section class="panel topology" aria-labelledby="topology-heading">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">01 / DEPENDENCY RADAR</div>
+            <h2 id="topology-heading">System constellation</h2>
+          </div>
+          <span class="tag">READ ONLY</span>
+        </div>
+        <p class="caption" id="topology-note">Fictional services · arrows point to dependencies</p>
+        <div id="nodes" class="nodes"></div>
+        <div class="legend" aria-label="Service status legend">
+          <span>● Healthy</span>
+          <span>● Degraded</span>
+          <span>● Down</span>
+        </div>
+      </section>
+
+      <section class="panel scenario" aria-labelledby="scenario-heading">
+        <div class="eyebrow">02 / TRAINING DECK</div>
+        <h2 id="scenario-heading">Break the simulation.</h2>
+        <p>Trigger an incident. Trace the ripple. Recover the mission.</p>
+        <div id="scenario-buttons">
+          <button type="button" data-scenario="database"><span>01</span> Database outage <b aria-hidden="true">↗</b></button>
+          <button type="button" data-scenario="cpu"><span>02</span> CPU saturation <b aria-hidden="true">↗</b></button>
+          <button type="button" data-scenario="disk"><span>03</span> Disk pressure <b aria-hidden="true">↗</b></button>
+          <button type="button" class="recover" data-scenario="nominal">↺ Restore nominal</button>
+        </div>
+        <small id="chaos-note" aria-live="polite">Demo controls never change real services.</small>
+      </section>
+    </div>
+
+    <section class="panel recorder" id="timeline" aria-labelledby="timeline-heading">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">03 / FLIGHT RECORDER</div>
+          <h2 id="timeline-heading">Rewind the evidence.</h2>
+        </div>
+        <button type="button" id="live" class="small-button">Return to live ↗</button>
+      </div>
+      <div class="scrub">
+        <span id="time-start">—</span>
+        <input id="scrubber" type="range" min="0" max="0" value="0" aria-label="Select historical telemetry frame">
+        <span id="time-end">—</span>
+      </div>
+      <div class="chart" id="chart" role="img" aria-label="CPU history chart"></div>
+      <div class="chart-caption">
+        <span>CPU UTILIZATION / RETAINED SAMPLES</span>
+        <span id="selected-time" aria-live="polite">—</span>
+      </div>
+    </section>
+
+    <div class="bottom">
+      <section class="panel" id="investigation" aria-labelledby="detective-heading">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">04 / INCIDENT DETECTIVE</div>
+            <h2 id="detective-heading">Follow the signal.</h2>
+          </div>
+          <a id="report" class="small-button" href="/api/report" download="yeet-incident.md">Export report ↓</a>
+        </div>
+        <div id="findings" aria-live="polite"></div>
+        <small>Rule-based observations help guide investigation; they do not establish root cause.</small>
+      </section>
+
+      <section class="panel" aria-labelledby="events-heading">
+        <div class="eyebrow">05 / EVENT STREAM</div>
+        <h2 id="events-heading">Mission log</h2>
+        <div id="events" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <footer>
+      <span>YEET CONTROL ROOM / LOCAL-FIRST OBSERVABILITY LAB</span>
+      <span id="scope">SIMULATED TELEMETRY · NO EXTERNAL REQUESTS</span>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
